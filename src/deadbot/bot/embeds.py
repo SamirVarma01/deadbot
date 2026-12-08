@@ -17,6 +17,11 @@ def signed_pct(x: float) -> str:
     return f"{x * 100:+.1f}%"
 
 
+def signed_pts(x: float) -> str:
+    """A difference between two rates, in percentage points."""
+    return f"{x * 100:+.1f} pts"
+
+
 def hour_timestamp(hour_utc: int, now: datetime | None = None) -> str:
     """A Discord timestamp at today's `hour_utc`, so each viewer sees their own local time."""
     now = now or datetime.now(UTC)
@@ -72,12 +77,10 @@ def profile_embed(r: ProfileReport) -> discord.Embed:
 
 def _teammate_line(i: int, t: TeammateEntry, baseline: float | None, in_guild: bool) -> str:
     who = f"<@{t.discord_id}>" if in_guild and t.discord_id else f"**{t.name}**"
-    vs = f" ({signed_pct(t.win_rate - baseline)} vs you)" if baseline is not None else ""
+    vs = f" ({signed_pts(t.win_rate - baseline)} vs your usual)" if baseline is not None else ""
     parts = [f"{t.games} games · {pct(t.win_rate)} WR{vs}"]
     if t.synergy is not None:
         parts.append(f"synergy {signed_pct(t.synergy)}")
-    if t.premade_games:
-        parts.append(f"premade ×{t.premade_games}")
     if t.steam_friends:
         parts.append("Steam friends")
     line = f"`{i:>2}.` {who}: " + " · ".join(parts)
@@ -97,7 +100,8 @@ def teammates_embed(r: TeammatesReport, guild: discord.Guild | None) -> discord.
     name = r.persona_name or f"[U:1:{r.account_id}]"
     e = discord.Embed(title=f"{name}'s teammates", color=COLOR)
     baseline = f" · overall WR {pct(r.baseline_wr)}" if r.baseline_wr is not None else ""
-    header = f"{r.total_mates:,} teammates with ≥{r.min_games} games together{baseline}"
+    noun = "teammate" if r.total_mates == 1 else "teammates"
+    header = f"{r.total_mates:,} {noun} with ≥{r.min_games} games together{baseline}"
     if not r.entries:
         e.description = (
             f"No teammates with ≥{r.min_games} games together yet. Queue with some friends!"
@@ -122,6 +126,6 @@ def teammates_embed(r: TeammatesReport, guild: discord.Guild | None) -> discord.
         )
     e.set_footer(
         text="Synergy = win rate together minus what your solo records predict, "
-        "shrunk toward 0 for small samples. Premade = teammates in back-to-back games."
+        "shrunk toward 0 for small samples."
     )
     return e

@@ -21,7 +21,7 @@ from [deadlock-api.com](https://deadlock-api.com), a community API.
 | `/unlink` | ephemeral | Removes your link. |
 | `/profile [user] [as_image]` | public | Rank, record, top heroes, hero-type mix, and typical play hours (shown in each viewer's local time). |
 | `/card [user]` | public | PNG card: profile, top heroes, hero-type mix, top teammates with synergy. |
-| `/teammates [user] [sort] [min_games]` | public | Teammates with ≥N games together: win rate together vs. your baseline, synergy, premade count, Steam friends, and best hero duo. Linked members of the server are highlighted. |
+| `/teammates [user] [sort] [min_games]` | public | Teammates with ≥N games together: win rate together vs. your baseline, synergy, Steam friends, and best hero duo. Linked members of the server are highlighted. |
 | `/lfg <size> [mode] [note] [expires_in]` | public post | Posts an LFG call (casual by default; ranked parties max out at 2 players) with Join / Leave / Close buttons and the best-fitting members to invite. Pings up to 3 of them (respecting opt-outs and a 3-hour per-user cooldown) plus the server's ping role. Updates live; closes when full or on expiry. |
 | `/fill [count] [mode] [share]` | ephemeral by default | Recommends who to add to your voice channel (or your active LFG party), each with a one-line reason. |
 | `/synergy <player1> [..player5] [include_me]` | public | Party fit score for a group, with pairwise synergy, hero-type balance, schedule overlap and rank spread. |

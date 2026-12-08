@@ -37,7 +37,6 @@ class TeammateEntry(BaseModel):
     wins: int
     expected_wr: float | None
     synergy: float | None
-    premade_games: int
     steam_friends: bool
     last_played: datetime | None
     best_pairing: HeroPairing | None
@@ -141,7 +140,6 @@ class TeammatesService:
                 wins=p.wins_together,
                 expected_wr=p.expected_wr,
                 synergy=p.synergy,
-                premade_games=p.premade_games,
                 steam_friends=p.steam_friends,
                 last_played=p.last_played_together,
                 best_pairing=pairings.get(m),
